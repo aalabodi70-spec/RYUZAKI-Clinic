@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة طب الأسنان الرقمية | Dental Care & Management</title>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0284c7;
+            --primary-hover: #0369a1;
+            --secondary-color: #0d9488;
+            --accent-color: #38bdf8;
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            background: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: #f0f9ff;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        /* Container & Views */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Landing */
+        .hero-card {
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 3.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+
+        .hero-card h1 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .service-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card-option {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-option i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card-option h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .card-option p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Form Controls & Step Indicator */
+        .form-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .form-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .custom-option {
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .custom-option input {
+            display: none;
+        }
+
+        .custom-option label {
+            display: block;
+            padding: 0.6rem 1rem;
+            background: #f1f5f9;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            margin-bottom: 0;
+        }
+
+        .custom-option input:checked + label {
+            background: #e0f2fe;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Image Upload & Preview */
+        .file-upload-box {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            background: #fafafa;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-upload-box:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+
+        .preview-container {
+            margin-top: 1rem;
+            display: none;
+            position: relative;
+            max-width: 200px;
+        }
+
+        .preview-container img {
+            width: 100%;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-remove-img {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Admin Dashboard Components */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 1.5rem;
+        }
+
+        .admin-sidebar {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            height: fit-content;
+        }
+
+        .admin-menu {
+            list-style: none;
+        }
+
+        .admin-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .admin-menu a:hover, .admin-menu a.active {
+            background: #e0f2fe;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--surface-color);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        .custom-table th, .custom-table td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .custom-table th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-new { background: #dbeafe; color: #1e40af; }
+        .badge-confirmed { background: #d1fae5; color: #065f46; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-cancelled { background: #fee2e2; color: #991b1b; }
+
+        /* Modal Structure */
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 768px) {
+            .navbar { padding: 0.75rem 1rem; }
+            .admin-layout { grid-template-columns: 1fr; }
+            .hero-card { padding: 2rem 1rem; }
+            .hero-card h1 { font-size: 1.6rem; }
+            .service-selection-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <a href="#" class="brand-logo" onclick="switchView('landingView')">
+            <i class="fa-solid fa-tooth"></i>
+            <span id="navClinicName">عيادة طبيب الأسنان</span>
+        </a>
+        <div class="nav-actions">
+            <button class="btn btn-outline btn-sm" onclick="switchView('landingView')">
+                <i class="fa-solid fa-house"></i> الرئيسية
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="showAdminLoginModal()">
+                <i class="fa-solid fa-user-gear"></i> لوحة الإدارة
+            </button>
+        </div>
+    </nav>
+
+    <!-- App Container -->
+    <div class="container">
+
+        <!-- 1. LANDING & SERVICE SELECTION VIEW -->
+        <section id="landingView" class="view-section active">
+            <div class="hero-card">
+                <h1 id="heroClinicTitle">مرحباً بكم في عيادة طب الأسنان الرقمية</h1>
+                <p>نقدم أفضل خدمات رعاية وصحة الأسنان بأحدث التقنيات. احجز موعدك بسهولة أو احصل على استشارة طبيب متخصصة.</p>
+                <button class="btn btn-secondary" onclick="scrollToServices()" style="font-size:1.1rem; padding: 0.75rem 2rem;">
+                    حجز موعد الآن
+                </button>
+            </div>
+
+            <div id="servicesAnchor" class="service-selection-grid">
+                <div class="card-option" onclick="startBookingFlow()">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h3>حجز موعد / تسجيل حالة</h3>
+                    <p>قم بتعبئة استمارة التقييم الطبي لحجز موعد مباشر لمعالجة الأسنان أو الحشوات.</p>
+                </div>
+                <div class="card-option" onclick="switchView('consultationView')">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h3>استشارة الطبيب</h3>
+                    <p>تواصل المباشر مع الطبيب وطرح الأسئلة أو إرسال استفسارك مع إمكانية إرفاق صورة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BOOKING CASE SHEET VIEW -->
+        <section id="bookingView" class="view-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2><i class="fa-solid fa-notes-medical"></i> استمارة تسجيل الحالة والتقييم الطبي (Case Sheet)</h2>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">يرجى ملء البيانات بدقة لتقديم أفضل خيار علاجي مناسب للحالة.</p>
+                </div>
+
+                <form id="caseSheetForm" onsubmit="handleBookingSubmit(event)">
+                    <!-- Basic Info -->
+                    <h4 style="margin-bottom:1rem; color:var(--primary-color);">1. البيانات الأساسية للمريض</h4>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+                        <div class="form-group">
+                            <label>اسم المريض الكامل *</label>
+                            <input type="text" id="patientName" class="form-control" required placeholder="أدخل اسمك الثلاثي">
+                        </div>
+                        <div class="form-group">
+                            <label>العمر *</label>
+                            <input type="number" id="patientAge" class="form-control" required placeholder="مثال: 25">
+                        </div>
+                        <div class="form-group">
+                            <label>الجنس *</label>
+                            <select id="patientGender" class="form-control" required>
+                                <option value="">اختر الجنس</option>
+                                <option value="ذكر">ذكر</option>
+                                <option value="أنثى">أنثى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف *</label>
+                            <input type="tel" id="patientPhone" class="form-control" required placeholder="07XXXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>البريد الإلكتروني (اختياري)</label>
+                        <input type="email" id="patientEmail" class="form-control" placeholder="example@mail.com">
+                    </div>
+
+                    <!-- Case Type Selection -->
+                    <hr style="border:none; border-top:1px solid var(--border-color); margin:1.5rem 0;">
+                    <h4 style="margin-bottom:1rem; color:var(--primary-color);">2. نوع الحالة والرغبة العلاجية</h4>
+                    <div class="form-group">
+                        <label>ما هي الحالة التي ترغب بمعالجتها؟ *</label>
+                        <div class="radio-group">
+                            <div class="custom-option">
+                                <input type="radio" id="typeFilling" name="caseType" value="حشوة" onchange="toggleCaseSections()" required>
+                                <label for="typeFilling"><i class="fa-solid fa-tooth"></i> حشوة أسنان</label>
+                            </div>
+                            <div class="custom-option">
+                                <input type="radio" id="typePain" name="caseType" value="ألم / وجع أسنان" onchange="toggleCaseSections()">
+                                <label for="typePain"><i class="fa-solid fa-face-frown-open"></i> ألم / وجع أسنان</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC SECTION: FILLING -->
+                    <div id="fillingSection" style="display:none; background:#f0f9ff; padding:1.25rem; border-radius:var(--radius-md); margin-bottom:1.5rem;">
+                        <h5 style="margin-bottom:1rem; color:var(--primary-hover);"><i class="fa-solid fa-circle-info"></i> تفاصيل الحشوة المطلوب عملها</h5>
+                        <div class="form-group">
+                            <label>أين توجد المشكلة؟ (الفك)</label>
+                            <div class="radio-group">
+                                <div class="custom-option"><input type="radio" id="jawUpper" name="jaw" value="الفك العلوي"><label for="jawUpper">الفك العلوي</label></div>
+                                <div class="custom-option"><input type="radio" id="jawLower" name="jaw" value="الفك السفلي"><label for="jawLower">الفك السفلي</label></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>موقع السن بالنسبة للفك</label>
+                            <div class="radio-group">
+                                <div class="custom-option"><input type="radio" id="posAnt" name="position" value="أسنان أمامية"><label for="posAnt">أسنان أمامية</label></div>
+                                <div class="custom-option"><input type="radio" id="posPost" name="position" value="أسنان خلفية"><label for="posPost">أسنان خلفية</label></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>هل تعرف رقم السن؟ (اختياري)</label>
+                            <input type="text" id="toothNumber" class="form-control" placeholder="مثال: 16 أو الضرس العلوي الأيمن">
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC SECTION: PAIN -->
+                    <div id="painSection" style="display:none; background:#fef2f2; padding:1.25rem; border-radius:var(--radius-md); margin-bottom:1.5rem;">
+                        <h5 style="margin-bottom:1rem; color:#b91c1c;"><i class="fa-solid fa-bolt"></i> تفاصيل وتاريخ الألم</h5>
+                        <div class="form-group">
+                            <label>متى بدأ الألم؟</label>
+                            <select id="painOnset" class="form-control">
+                                <option value="اليوم">اليوم</option>
+                                <option value="منذ يومين">منذ يومين</option>
+                                <option value="منذ عدة أيام">منذ عدة أيام</option>
+                                <option value="منذ أسبوع">منذ أسبوع</option>
+                                <option value="منذ أكثر من أسبوع">منذ أكثر من أسبوع</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>هل يحدث الألم عند التعرض لـ؟ (يمكن اختيار أكثر من إجابة)</label>
+                            <div class="checkbox-group">
+                                <div class="custom-option"><input type="checkbox" id="trig1" name="triggers" value="التنفس / الهواء"><label for="trig1">الهواء / التنفس</label></div>
+                                <div class="custom-option"><input type="checkbox" id="trig2" name="triggers" value="الماء البارد"><label for="trig2">الماء البارد</label></div>
+                                <div class="custom-option"><input type="checkbox" id="trig3" name="triggers" value="المشروبات الساخنة"><label for="trig3">الساخن</label></div>
+                                <div class="custom-option"><input type="checkbox" id="trig4" name="triggers" value="تناول السكريات"><label for="trig4">السكريات</label></div>
+                                <div class="custom-option"><input type="checkbox" id="trig5" name="triggers" value="المضغ"><label for="trig5">المضغ</label></div>
+                                <div class="custom-option"><input type="checkbox" id="trig6" name="triggers" value="الألم يحدث تلقائياً"><label for="trig6">تلقائياً بدون محفز</label></div>
+                                <div class="custom-option"><input type="checkbox" id="trig7" name="triggers" value="الألم في الليل"><label for="trig7">يزداد ليلاً</label></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>كيف تصف الألم؟</label>
+                            <div class="radio-group">
+                                <div class="custom-option"><input type="radio" id="pMild" name="painDesc" value="خفيف"><label for="pMild">خفيف</label></div>
+                                <div class="custom-option"><input type="radio" id="pMod" name="painDesc" value="متوسط"><label for="pMod">متوسط</label></div>
+                                <div class="custom-option"><input type="radio" id="pSev" name="painDesc" value="شديد / نابض"><label for="pSev">شديد / نابض</label></div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label>هل يوجد تورم (انتفاخ)؟</label>
+                                <select id="swelling" class="form-control">
+                                    <option value="لا">لا</option>
+                                    <option value="نعم">نعم</option>
+                                    <option value="لا أعرف">لا أعرف</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>ألم عند العض/المضغ؟</label>
+                                <select id="bitePain" class="form-control">
+                                    <option value="لا">لا</option>
+                                    <option value="نعم">نعم</option>
+                                    <option value="لا أعرف">لا أعرف</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HEALTH HISTORY SECTION -->
+                    <hr style="border:none; border-top:1px solid var(--border-color); margin:1.5rem 0;">
+                    <h4 style="margin-bottom:1rem; color:var(--primary-color);">3. معلومات صحية مهمة</h4>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:1rem;">
+                        <div class="form-group">
+                            <label>هل أنت مدخن؟</label>
+                            <select id="smoker" class="form-control">
+                                <option value="لا">لا</option>
+                                <option value="نعم">نعم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ارتفاع ضغط الدم؟</label>
+                            <select id="hypertension" class="form-control">
+                                <option value="لا">لا</option>
+                                <option value="نعم">نعم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>مرض السكري؟</label>
+                            <select id="diabetes" class="form-control">
+                                <option value="لا">لا</option>
+                                <option value="نعم">نعم</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>هل تستخدم أدوية بشكل مستمر؟</label>
+                        <select id="medsUsage" class="form-control" onchange="document.getElementById('medsDetail').style.display = this.value==='نعم'?'block':'none'">
+                            <option value="لا">لا</option>
+                            <option value="نعم">نعم</option>
+                        </select>
+                        <input type="text" id="medsDetail" class="form-control" style="display:none; margin-top:0.5rem;" placeholder="اذكر أسماء الأدوية التي تتناولها">
+                    </div>
+
+                    <div class="form-group">
+                        <label>هل لديك حساسية معروفة من أدوية معينة (مثل البنسلين)؟</label>
+                        <select id="allergyUsage" class="form-control" onchange="document.getElementById('allergyDetail').style.display = this.value==='نعم'?'block':'none'">
+                            <option value="لا">لا</option>
+                            <option value="نعم">نعم</option>
+                        </select>
+                        <input type="text" id="allergyDetail" class="form-control" style="display:none; margin-top:0.5rem;" placeholder="اذكر اسم الأدوية التي تسبب لك حساسية">
+                    </div>
+
+                    <div class="form-group">
+                        <label>أمراض أو ملاحظات صحية أخرى</label>
+                        <textarea id="otherHealth" class="form-control" rows="2" placeholder="أدخل أي مشاكل صحية أخرى يجب معرفتها"></textarea>
+                    </div>
+
+                    <!-- IMAGE ATTACHMENT -->
+                    <hr style="border:none; border-top:1px solid var(--border-color); margin:1.5rem 0;">
+                    <h4 style="margin-bottom:1rem; color:var(--primary-color);">4. إرفاق صورة للحالة / السن</h4>
+                    <div class="form-group">
+                        <div class="file-upload-box" onclick="document.getElementById('caseImgInput').click()">
+                            <i class="fa-solid fa-camera" style="font-size:2rem; color:var(--primary-color); margin-bottom:0.5rem;"></i>
+                            <p>اضغط هنا لاختيار صورة من المعرض أو التقاط صورة بالكاميرا</p>
+                            <span style="font-size:0.75rem; color:var(--text-muted);">الملفات المسموحة: JPG, PNG (الحد الأقصى 5MB)</span>
+                        </div>
+                        <input type="file" id="caseImgInput" accept="image/*" capture="environment" style="display:none;" onchange="handleImagePreview(this, 'caseImgPreview', 'caseImgBox')">
+                        <div id="caseImgBox" class="preview-container">
+                            <button type="button" class="btn-remove-img" onclick="removeImage('caseImgInput', 'caseImgPreview', 'caseImgBox')">×</button>
+                            <img id="caseImgPreview" src="" alt="معاينة الصورة">
+                        </div>
+                    </div>
+
+                    <div style="background:#fffbe0; border-right:4px solid var(--warning-color); padding:0.85rem; border-radius:4px; font-size:0.85rem; margin-bottom:1.5rem; color:#78350f;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> <strong>تنويه:</strong> إرسال طلب الحجز يعد استمارة تقييم مبدئية، وسيتم مراجعة الطلب وتأكيد الموعد النهائي معك عبر الهاتف أو الواتساب.
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1.1rem;">
+                        <i class="fa-solid fa-paper-plane"></i> تأكيد وإرسال طلب الحجز
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. CONSULTATION VIEW -->
+        <section id="consultationView" class="view-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2><i class="fa-solid fa-comments"></i> قسم استشارة الطبيب</h2>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">يمكنك التواصل المباشر مع الطبيب أو إرسال طلب استشارة للحصول على التقييم.</p>
+                </div>
+
+                <!-- Doctor Contact Cards -->
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:2rem;">
+                    <a id="docWhatsappBtn" href="#" target="_blank" class="btn btn-outline" style="color:#16a34a; border-color:#16a34a;">
+                        <i class="fa-brands fa-whatsapp" style="font-size:1.2rem;"></i> واتساب مباشر
+                    </a>
+                    <a id="docPhoneBtn" href="#" class="btn btn-outline">
+                        <i class="fa-solid fa-phone"></i> اتصال هاتفي
+                    </a>
+                    <a id="docInstaBtn" href="#" target="_blank" class="btn btn-outline" style="color:#c13584; border-color:#c13584;">
+                        <i class="fa-brands fa-instagram"></i> إنستغرام
+                    </a>
+                    <a id="docTelegramBtn" href="#" target="_blank" class="btn btn-outline" style="color:#0088cc; border-color:#0088cc;">
+                        <i class="fa-brands fa-telegram"></i> تلغرام
+                    </a>
+                </div>
+
+                <hr style="border:none; border-top:1px solid var(--border-color); margin:1.5rem 0;">
+
+                <h3>طلب استشارة طبية إلكترونية</h3>
+                <form id="consultationForm" onsubmit="handleConsultationSubmit(event)" style="margin-top:1rem;">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+                        <div class="form-group">
+                            <label>الاسم الكامل *</label>
+                            <input type="text" id="consultName" class="form-control" required placeholder="أدخل اسمك">
+                        </div>
+                        <div class="form-group">
+                            <label>العمر *</label>
+                            <input type="number" id="consultAge" class="form-control" required placeholder="العمر">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف *</label>
+                            <input type="tel" id="consultPhone" class="form-control" required placeholder="07XXXXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>موضوع الاستشارة *</label>
+                        <input type="text" id="consultSubject" class="form-control" required placeholder="مثال: استفسار عن زراعة أو تقويم الأسنان">
+                    </div>
+                    <div class="form-group">
+                        <label>رسالة الاستشارة أو تفاصيل الحالة *</label>
+                        <textarea id="consultMessage" class="form-control" rows="4" required placeholder="اشرح للطبيب ما تعاني منه بالتفصيل..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>إرفاق صورة / ملف (اختياري)</label>
+                        <input type="file" id="consultImgInput" class="form-control" accept="image/*" onchange="handleImagePreview(this, 'consultImgPreview', 'consultImgBox')">
+                        <div id="consultImgBox" class="preview-container">
+                            <button type="button" class="btn-remove-img" onclick="removeImage('consultImgInput', 'consultImgPreview', 'consultImgBox')">×</button>
+                            <img id="consultImgPreview" src="" alt="معاينة المرفق">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary" style="width:100%; padding:0.85rem;">
+                        <i class="fa-solid fa-paper-plane"></i> إرسال طلب الاستشارة
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. SUCCESS VIEW -->
+        <section id="successView" class="view-section">
+            <div class="form-card" style="text-align:center; padding:3rem 1.5rem;">
+                <i class="fa-solid fa-circle-check" style="font-size:4rem; color:var(--success-color); margin-bottom:1rem;"></i>
+                <h2 style="margin-bottom:0.5rem;">تم إرسال الطلب بنجاح!</h2>
+                <p style="color:var(--text-muted); font-size:1rem; margin-bottom:1.5rem;">شكراً لك، سيتم مراجعة الطلب والتواصل معك في أقرب وقت.</p>
+                <div style="background:#f0f9ff; display:inline-block; padding:1rem 2rem; border-radius:var(--radius-md); border:1px dashed var(--primary-color); margin-bottom:1.5rem;">
+                    <span style="font-size:0.9rem; color:var(--text-muted);">رقم الحجز / الطلب المرجعي:</span>
+                    <h3 id="generatedRefCode" style="color:var(--primary-color); font-size:1.8rem; font-weight:800;">#DEN-0000</h3>
+                </div>
+                <div>
+                    <button class="btn btn-primary" onclick="switchView('landingView')">العودة للصفحة الرئيسية</button>
+                    <a id="successWhatsappShare" href="#" target="_blank" class="btn btn-secondary" style="background:#16a34a; margin-right:0.5rem;">
+                        <i class="fa-brands fa-whatsapp"></i> إرسال التفاصيل عبر واتساب
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SECRET ADMIN DASHBOARD VIEW -->
+        <section id="adminDashboardView" class="view-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h2><i class="fa-solid fa-user-shield"></i> لوحة إدارة العيادة (Clinic Digital Management)</h2>
+                <button class="btn btn-danger btn-sm" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+            </div>
+
+            <div class="admin-layout">
+                <!-- Admin Sidebar -->
+                <div class="admin-sidebar">
+                    <ul class="admin-menu">
+                        <li><a href="#" class="active" onclick="switchAdminTab(event, 'tabStats')"><i class="fa-solid fa-chart-pie"></i> الإحصائيات</a></li>
+                        <li><a href="#" onclick="switchAdminTab(event, 'tabBookings')"><i class="fa-solid fa-calendar-days"></i> إدارة الحجوزات</a></li>
+                        <li><a href="#" onclick="switchAdminTab(event, 'tabCases')"><i class="fa-solid fa-folder-open"></i> الحالات المرسلة</a></li>
+                        <li><a href="#" onclick="switchAdminTab(event, 'tabConsults')"><i class="fa-solid fa-comments"></i> الاستشارات</a></li>
+                        <li><a href="#" onclick="switchAdminTab(event, 'tabCalendar')"><i class="fa-solid fa-calendar-check"></i> المواعيد (Calendar)</a></li>
+                        <li><a href="#" onclick="switchAdminTab(event, 'tabSettings')"><i class="fa-solid fa-gear"></i> إعدادات العيادة</a></li>
+                    </ul>
+                </div>
+
+                <!-- Admin Main Content Area -->
+                <div>
+                    <!-- TAB 1: STATS & DASHBOARD -->
+                    <div id="tabStats" class="admin-tab-content">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="number" id="statNewBookings">0</div>
+                                <div class="label">الحجوزات الجديدة</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number" id="statConfirmed">0</div>
+                                <div class="label">الحجوزات المؤكدة</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number" id="statConsults">0</div>
+                                <div class="label">طلبات الاستشارة</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="number" id="statPatients">0</div>
+                                <div class="label">إجمالي المرضى</div>
+                            </div>
+                        </div>
+
+                        <div class="form-card">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> أحدث الحجوزات الواردة</h3>
+                            <div class="table-responsive" style="margin-top:1rem;">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الرقم المرجعي</th>
+                                            <th>اسم المريض</th>
+                                            <th>نوع الحالة</th>
+                                            <th>الهاتف</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراء</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminRecentTable">
+                                        <!-- Dynamic Insertion -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: BOOKINGS MANAGEMENT -->
+                    <div id="tabBookings" class="admin-tab-content" style="display:none;">
+                        <div class="form-card">
+                            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+                                <h3>إدارة الحجوزات والمرضى</h3>
+                                <input type="text" id="searchBookingInput" class="form-control" style="width:250px;" placeholder="بحث بالاسم أو الهاتف..." onkeyup="filterBookingsTable()">
+                            </div>
+                            <div class="table-responsive">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم الحجز</th>
+                                            <th>المريض</th>
+                                            <th>الهاتف</th>
+                                            <th>التاريخ</th>
+                                            <th>نوع الحالة</th>
+                                            <th>حالة الطلب</th>
+                                            <th>إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminBookingsFullTable">
+                                        <!-- Dynamic Insertion -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: CASES -->
+                    <div id="tabCases" class="admin-tab-content" style="display:none;">
+                        <div class="form-card">
+                            <h3>سجل الحالات الطبية المودعة</h3>
+                            <div class="table-responsive" style="margin-top:1rem;">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم الحالة</th>
+                                            <th>المريض</th>
+                                            <th>التصنيف</th>
+                                            <th>التفاصيل السريعة</th>
+                                            <th>الصورة المرفقة</th>
+                                            <th>عرض كامل</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminCasesTable">
+                                        <!-- Dynamic Insertion -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: CONSULTATIONS -->
+                    <div id="tabConsults" class="admin-tab-content" style="display:none;">
+                        <div class="form-card">
+                            <h3>طلبات الاستشارة الواردة</h3>
+                            <div class="table-responsive" style="margin-top:1rem;">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>اسم المريض</th>
+                                            <th>الهاتف</th>
+                                            <th>موضوع الاستشارة</th>
+                                            <th>الرسالة</th>
+                                            <th>الإجراء</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminConsultsTable">
+                                        <!-- Dynamic Insertion -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: CALENDAR -->
+                    <div id="tabCalendar" class="admin-tab-content" style="display:none;">
+                        <div class="form-card">
+                            <h3>جدول المواعيد الطبية</h3>
+                            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">جدول منظم للمواعيد المؤكدة اليوم والمقبلة.</p>
+                            <div id="calendarList">
+                                <!-- Dynamic List of Confirmed Appointments -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 6: SETTINGS -->
+                    <div id="tabSettings" class="admin-tab-content" style="display:none;">
+                        <div class="form-card">
+                            <h3>إعدادات العيادة ومعلومات التواصل</h3>
+                            <form onsubmit="saveClinicSettings(event)" style="margin-top:1rem;">
+                                <div class="form-group">
+                                    <label>اسم العيادة / الطبيب</label>
+                                    <input type="text" id="settingClinicName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>عنوان وموقع العيادة</label>
+                                    <input type="text" id="settingClinicLocation" class="form-control">
+                                </div>
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                                    <div class="form-group">
+                                        <label>رقم هاتف التواصل</label>
+                                        <input type="text" id="settingPhone" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>رقم الواتساب</label>
+                                        <input type="text" id="settingWhatsapp" class="form-control">
+                                    </div>
+                                </div>
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                                    <div class="form-group">
+                                        <label>حساب إنستغرام</label>
+                                        <input type="text" id="settingInstagram" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>حساب تلغرام</label>
+                                        <input type="text" id="settingTelegram" class="form-control">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> حفظ التغييرات</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODAL 1: ADMIN LOGIN MODAL -->
+    <div id="adminLoginModal" class="modal-backdrop">
+        <div class="modal-content" style="max-width:400px;">
+            <div class="modal-header">
+                <h3>تسجيل دخول لوحة الإدارة</h3>
+                <button onclick="closeModal('adminLoginModal')" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">×</button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>أدخل الرمز السري *</label>
+                    <input type="password" id="adminPassInput" class="form-control" placeholder="الرمز السري الخاص بالطبيب" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PATIENT FULL CASE & PROFILE MODAL -->
+    <div id="patientProfileModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ملف المريض والتفاصيل الطبية الكاملة</h3>
+                <button onclick="closeModal('patientProfileModal')" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">×</button>
+            </div>
+            <div id="patientProfileBody">
+                <!-- Dynamic Content Insertion -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | العيادة الطبية الرقمية المتكاملة لطب الأسنان</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Global App State
+        const SECRET_ADMIN_PASS = "31";
+        
+        let clinicConfig = JSON.parse(localStorage.getItem('clinicConfig')) || {
+            name: "عيادة طب الأسنان - الطالب د. حسين",
+            location: "بغداد، العراق",
+            phone: "+9647700000000",
+            whatsapp: "9647700000000",
+            instagram: "dental_clinic",
+            telegram: "dental_doc"
+        };
+
+        let dbBookings = JSON.parse(localStorage.getItem('dbBookings')) || [];
+        let dbConsults = JSON.parse(localStorage.getItem('dbConsults')) || [];
+
+        // App Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            applyConfig();
+            renderAdminData();
+        });
+
+        function applyConfig() {
+            document.getElementById('navClinicName').innerText = clinicConfig.name;
+            document.getElementById('heroClinicTitle').innerText = "مرحباً بكم في " + clinicConfig.name;
+            
+            // Set contact links
+            document.getElementById('docWhatsappBtn').href = `https://wa.me/${clinicConfig.whatsapp}`;
+            document.getElementById('docPhoneBtn').href = `tel:${clinicConfig.phone}`;
+            document.getElementById('docInstaBtn').href = `https://instagram.com/${clinicConfig.instagram}`;
+            document.getElementById('docTelegramBtn').href = `https://t.me/${clinicConfig.telegram}`;
+
+            // Populate setting form
+            document.getElementById('settingClinicName').value = clinicConfig.name;
+            document.getElementById('settingClinicLocation').value = clinicConfig.location;
+            document.getElementById('settingPhone').value = clinicConfig.phone;
+            document.getElementById('settingWhatsapp').value = clinicConfig.whatsapp;
+            document.getElementById('settingInstagram').value = clinicConfig.instagram;
+            document.getElementById('settingTelegram').value = clinicConfig.telegram;
+        }
+
+        // Navigation Engine
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function scrollToServices() {
+            document.getElementById('servicesAnchor').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function startBookingFlow() {
+            switchView('bookingView');
+        }
+
+        // Image Handling Logic
+        let currentUploadedImageBase64 = null;
+
+        function handleImagePreview(input, previewId, boxId) {
+            const file = input.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert("حجم الملف يتجاوز الحد المسموح به (5 ميجابايت)");
+                    input.value = "";
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentUploadedImageBase64 = e.target.result;
+                    document.getElementById(previewId).src = e.target.result;
+                    document.getElementById(boxId).style.display = "block";
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeImage(inputId, previewId, boxId) {
+            document.getElementById(inputId).value = "";
+            document.getElementById(previewId).src = "";
+            document.getElementById(boxId).style.display = "none";
+            currentUploadedImageBase64 = null;
+        }
+
+        // Dynamic Form Toggles
+        function toggleCaseSections() {
+            const isFilling = document.getElementById('typeFilling').checked;
+            const isPain = document.getElementById('typePain').checked;
+
+            document.getElementById('fillingSection').style.display = isFilling ? 'block' : 'none';
+            document.getElementById('painSection').style.display = isPain ? 'block' : 'none';
+        }
+
+        // Booking Submission
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+
+            const refCode = "DEN-" + Math.floor(1000 + Math.random() * 9000);
+            const caseType = document.querySelector('input[name="caseType"]:checked').value;
+
+            // Gather triggers
+            let selectedTriggers = [];
+            document.querySelectorAll('input[name="triggers"]:checked').forEach(cb => selectedTriggers.push(cb.value));
+
+            const newBooking = {
+                id: refCode,
+                dateSubmitted: new Date().toLocaleString('ar-EG'),
+                patient: {
+                    name: document.getElementById('patientName').value,
+                    age: document.getElementById('patientAge').value,
+                    gender: document.getElementById('patientGender').value,
+                    phone: document.getElementById('patientPhone').value,
+                    email: document.getElementById('patientEmail').value || 'غير محدد'
+                },
+                caseType: caseType,
+                status: 'جديد',
+                appointmentDate: 'غير محدد بعد',
+                doctorNotes: '',
+                details: {
+                    filling: caseType === 'حشوة' ? {
+                        jaw: document.querySelector('input[name="jaw"]:checked')?.value || 'غير محدد',
+                        position: document.querySelector('input[name="position"]:checked')?.value || 'غير محدد',
+                        toothNum: document.getElementById('toothNumber').value || 'غير محدد'
+                    } : null,
+                    pain: caseType === 'ألم / وجع أسنان' ? {
+                        onset: document.getElementById('painOnset').value,
+                        triggers: selectedTriggers.join(', ') || 'لا يوجد',
+                        description: document.querySelector('input[name="painDesc"]:checked')?.value || 'غير محدد',
+                        swelling: document.getElementById('swelling').value,
+                        bitePain: document.getElementById('bitePain').value
+                    } : null
+                },
+                health: {
+                    smoker: document.getElementById('smoker').value,
+                    hypertension: document.getElementById('hypertension').value,
+                    diabetes: document.getElementById('diabetes').value,
+                    meds: document.getElementById('medsUsage').value === 'نعم' ? document.getElementById('medsDetail').value : 'لا يوجد',
+                    allergies: document.getElementById('allergyUsage').value === 'نعم' ? document.getElementById('allergyDetail').value : 'لا يوجد',
+                    other: document.getElementById('otherHealth').value || 'لا يوجد'
+                },
+                image: currentUploadedImageBase64
+            };
+
+            dbBookings.unshift(newBooking);
+            localStorage.setItem('dbBookings', JSON.stringify(dbBookings));
+
+            // Set UI for success view
+            document.getElementById('generatedRefCode').innerText = "#" + refCode;
+            
+            const whatsappMsg = `مرحباً دكتور، قمت بحجز موعد جديد لرعاية الأسنان.%0Aاسم المريض: ${newBooking.patient.name}%0Aرقم الحجز: ${refCode}%0Aنوع الحالة: ${caseType}`;
+            document.getElementById('successWhatsappShare').href = `https://wa.me/${clinicConfig.whatsapp}?text=${whatsappMsg}`;
+
+            // Reset Form & Views
+            document.getElementById('caseSheetForm').reset();
+            removeImage('caseImgInput', 'caseImgPreview', 'caseImgBox');
+            toggleCaseSections();
+            renderAdminData();
+            switchView('successView');
+        }
+
+        // Consultation Submission
+        function handleConsultationSubmit(e) {
+            e.preventDefault();
+
+            const refCode = "CNS-" + Math.floor(1000 + Math.random() * 9000);
+            const newConsult = {
+                id: refCode,
+                name: document.getElementById('consultName').value,
+                age: document.getElementById('consultAge').value,
+                phone: document.getElementById('consultPhone').value,
+                subject: document.getElementById('consultSubject').value,
+                message: document.getElementById('consultMessage').value,
+                status: 'جديد',
+                dateSubmitted: new Date().toLocaleString('ar-EG'),
+                image: currentUploadedImageBase64
+            };
+
+            dbConsults.unshift(newConsult);
+            localStorage.setItem('dbConsults', JSON.stringify(dbConsults));
+
+            document.getElementById('generatedRefCode').innerText = "#" + refCode;
+            
+            const whatsappMsg = `مرحباً دكتور، أود الاستشارة بشأن: ${newConsult.subject}.%0Aالاسم: ${newConsult.name}%0Aالرسالة: ${newConsult.message}`;
+            document.getElementById('successWhatsappShare').href = `https://wa.me/${clinicConfig.whatsapp}?text=${whatsappMsg}`;
+
+            document.getElementById('consultationForm').reset();
+            removeImage('consultImgInput', 'consultImgPreview', 'consultImgBox');
+            renderAdminData();
+            switchView('successView');
+        }
+
+        // Admin Security & Access Logic
+        function showAdminLoginModal() {
+            document.getElementById('adminLoginModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminPassInput').value;
+            if (input === SECRET_ADMIN_PASS) {
+                closeModal('adminLoginModal');
+                document.getElementById('adminPassInput').value = "";
+                switchView('adminDashboardView');
+            } else {
+                alert("الرمز السري غير صحيح!");
+            }
+        }
+
+        function logoutAdmin() {
+            switchView('landingView');
+        }
+
+        function switchAdminTab(e, tabId) {
+            e.preventDefault();
+            document.querySelectorAll('.admin-menu a').forEach(a => a.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+
+            document.querySelectorAll('.admin-tab-content').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+
+        // Render Admin Dashboard Data
+        function renderAdminData() {
+            // Stat counters
+            document.getElementById('statNewBookings').innerText = dbBookings.filter(b => b.status === 'جديد').length;
+            document.getElementById('statConfirmed').innerText = dbBookings.filter(b => b.status === 'مؤكد').length;
+            document.getElementById('statConsults').innerText = dbConsults.length;
+            document.getElementById('statPatients').innerText = dbBookings.length;
+
+            // Render Recent Table in Stats Tab
+            const recentTbody = document.getElementById('adminRecentTable');
+            recentTbody.innerHTML = dbBookings.slice(0, 5).map(b => `
+                <tr>
+                    <td>#${b.id}</td>
+                    <td>${b.patient.name}</td>
+                    <td>${b.caseType}</td>
+                    <td>${b.patient.phone}</td>
+                    <td><span class="badge ${b.status==='جديد'?'badge-new':b.status==='مؤكد'?'badge-confirmed':'badge-pending'}">${b.status}</span></td>
+                    <td><button class="btn btn-outline btn-sm" onclick="openPatientModal('${b.id}')">عرض</button></td>
+                </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align:center;">لا توجد حجوزات حتى الآن</td></tr>';
+
+            // Render Full Bookings Table
+            renderBookingsTable(dbBookings);
+
+            // Render Cases Table
+            const casesTbody = document.getElementById('adminCasesTable');
+            casesTbody.innerHTML = dbBookings.map(b => `
+                <tr>
+                    <td>#${b.id}</td>
+                    <td>${b.patient.name}</td>
+                    <td>${b.caseType}</td>
+                    <td>${b.caseType==='حشوة'? `موقع: ${b.details.filling.jaw}` : `بدء الألم: ${b.details.pain.onset}`}</td>
+                    <td>${b.image ? '<i class="fa-solid fa-image text-primary"></i> متوفرة' : 'لا يوجد'}</td>
+                    <td><button class="btn btn-primary btn-sm" onclick="openPatientModal('${b.id}')">التفاصيل الطبية</button></td>
+                </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align:center;">لا توجد حالات سجلت بعد</td></tr>';
+
+            // Render Consults Table
+            const consultsTbody = document.getElementById('adminConsultsTable');
+            consultsTbody.innerHTML = dbConsults.map((c, i) => `
+                <tr>
+                    <td>${c.name} (${c.age} سنة)</td>
+                    <td>${c.phone}</td>
+                    <td>${c.subject}</td>
+                    <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${c.message}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="deleteConsult(${i})">حذف</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" style="text-align:center;">لا توجد استشارات واردة</td></tr>';
+
+            // Render Calendar
+            const calList = document.getElementById('calendarList');
+            const confirmedItems = dbBookings.filter(b => b.status === 'مؤكد');
+            calList.innerHTML = confirmedItems.map(b => `
+                <div style="background:#f0f9ff; border-right:4px solid var(--primary-color); padding:1rem; border-radius:var(--radius-md); margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h4 style="margin-0;">${b.patient.name} (#${b.id})</h4>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">الحالة: ${b.caseType} | الموعد: ${b.appointmentDate}</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="openPatientModal('${b.id}')">ادارة الموعد</button>
+                </div>
+            `).join('') || '<p style="color:var(--text-muted);">لا توجد مواعيد مؤكدة مجدولة حتى الآن.</p>';
+        }
+
+        function renderBookingsTable(data) {
+            const bookingsTbody = document.getElementById('adminBookingsFullTable');
+            bookingsTbody.innerHTML = data.map(b => `
+                <tr>
+                    <td>#${b.id}</td>
+                    <td>${b.patient.name}</td>
+                    <td>${b.patient.phone}</td>
+                    <td>${b.dateSubmitted}</td>
+                    <td>${b.caseType}</td>
+                    <td>
+                        <select onchange="updateStatus('${b.id}', this.value)" class="form-control" style="padding:0.2rem 0.5rem; font-size:0.85rem;">
+                            <option value="جديد" ${b.status==='جديد'?'selected':''}>جديد</option>
+                            <option value="قيد المراجعة" ${b.status==='قيد المراجعة'?'selected':''}>قيد المراجعة</option>
+                            <option value="تم التواصل" ${b.status==='تم التواصل'?'selected':''}>تم التواصل</option>
+                            <option value="مؤكد" ${b.status==='مؤكد'?'selected':''}>مؤكد</option>
+                            <option value="مكتمل" ${b.status==='مكتمل'?'selected':''}>مكتمل</option>
+                            <option value="ملغي" ${b.status==='ملغي'?'selected':''}>ملغي</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn btn-outline btn-sm" onclick="openPatientModal('${b.id}')"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteBooking('${b.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="7" style="text-align:center;">لا يوجد نتائج</td></tr>';
+        }
+
+        function filterBookingsTable() {
+            const query = document.getElementById('searchBookingInput').value.toLowerCase();
+            const filtered = dbBookings.filter(b => b.patient.name.toLowerCase().includes(query) || b.patient.phone.includes(query) || b.id.toLowerCase().includes(query));
+            renderBookingsTable(filtered);
+        }
+
+        function updateStatus(id, newStatus) {
+            const b = dbBookings.find(x => x.id === id);
+            if (b) {
+                b.status = newStatus;
+                localStorage.setItem('dbBookings', JSON.stringify(dbBookings));
+                renderAdminData();
+            }
+        }
+
+        function deleteBooking(id) {
+            if (confirm("هل أنت تأكد من حذف هذا الحجز نهائياً؟")) {
+                dbBookings = dbBookings.filter(x => x.id !== id);
+                localStorage.setItem('dbBookings', JSON.stringify(dbBookings));
+                renderAdminData();
+            }
+        }
+
+        function deleteConsult(index) {
+            if (confirm("هل تريد حذف طلب الاستشارة؟")) {
+                dbConsults.splice(index, 1);
+                localStorage.setItem('dbConsults', JSON.stringify(dbConsults));
+                renderAdminData();
+            }
+        }
+
+        // Patient Full Modal Profile logic
+        function openPatientModal(id) {
+            const b = dbBookings.find(x => x.id === id);
+            if (!b) return;
+
+            const modalBody = document.getElementById('patientProfileBody');
+            modalBody.innerHTML = `
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                    <div>
+                        <p><strong>اسم المريض:</strong> ${b.patient.name}</p>
+                        <p><strong>العمر / الجنس:</strong> ${b.patient.age} سنة (${b.patient.gender})</p>
+                        <p><strong>رقم الهاتف:</strong> ${b.patient.phone}</p>
+                        <p><strong>البريد الإلكتروني:</strong> ${b.patient.email}</p>
+                    </div>
+                    <div>
+                        <p><strong>رقم الحالة:</strong> #${b.id}</p>
+                        <p><strong>نوع الحالة:</strong> ${b.caseType}</p>
+                        <p><strong>تاريخ الطلب:</strong> ${b.dateSubmitted}</p>
+                        <p><strong>حالة الحجز:</strong> <span class="badge badge-new">${b.status}</span></p>
+                    </div>
+                </div>
+
+                <hr style="margin:1rem 0;">
+                <h4>تفاصيل الحالة والأعراض</h4>
+                ${b.caseType === 'حشوة' ? `
+                    <p>الموقع: ${b.details.filling.jaw} - ${b.details.filling.position}</p>
+                    <p>رقم السن: ${b.details.filling.toothNum}</p>
+                ` : `
+                    <p>بداية الألم: ${b.details.pain.onset}</p>
+                    <p>المحفزات: ${b.details.pain.triggers}</p>
+                    <p>وصف الألم: ${b.details.pain.description}</p>
+                    <p>تورم: ${b.details.pain.swelling} | ألم عند العض: ${b.details.pain.bitePain}</p>
+                `}
+
+                <hr style="margin:1rem 0;">
+                <h4>التاريخ الطبي والتطبيب</h4>
+                <p>مدخن: ${b.health.smoker} | ضغط الدم: ${b.health.hypertension} | السكري: ${b.health.diabetes}</p>
+                <p>الأدوية المستعملة: ${b.health.meds}</p>
+                <p>الحساسية الدوائية: ${b.health.allergies}</p>
+                <p>ملاحظات صحية أخرى: ${b.health.other}</p>
+
+                ${b.image ? `
+                    <hr style="margin:1rem 0;">
+                    <h4>الصورة المرفقة بالحالة</h4>
+                    <img src="${b.image}" style="max-width:100%; border-radius:var(--radius-md); max-height:250px; display:block; margin-top:0.5rem;" alt="صورة الحالة">
+                ` : ''}
+
+                <hr style="margin:1rem 0;">
+                <div class="form-group">
+                    <label><strong>تحديد/تعديل تاريخ الموعد:</strong></label>
+                    <input type="text" id="appointmentDateInput" class="form-control" value="${b.appointmentDate}" placeholder="مثال: الغد الساعة 4:00 مساءً">
+                </div>
+
+                <div class="form-group">
+                    <label><strong>ملاحظات الطبيب التشخيصية (Doctor Notes):</strong></label>
+                    <textarea id="modalDoctorNotes" class="form-control" rows="3" placeholder="اكتب ملاحظاتك الطبية الخاصة بالحالة هنا...">${b.doctorNotes || ''}</textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="savePatientProfileChanges('${b.id}')" style="width:100%;">حفظ التحديثات والملاحظات</button>
+            `;
+
+            document.getElementById('patientProfileModal').style.display = 'flex';
+        }
+
+        function savePatientProfileChanges(id) {
+            const b = dbBookings.find(x => x.id === id);
+            if (b) {
+                b.appointmentDate = document.getElementById('appointmentDateInput').value;
+                b.doctorNotes = document.getElementById('modalDoctorNotes').value;
+                localStorage.setItem('dbBookings', JSON.stringify(dbBookings));
+                alert("تم حفظ الملاحظات والموعد بنجاح");
+                closeModal('patientProfileModal');
+                renderAdminData();
+            }
+        }
+
+        // Clinic Settings Logic
+        function saveClinicSettings(e) {
+            e.preventDefault();
+            clinicConfig.name = document.getElementById('settingClinicName').value;
+            clinicConfig.location = document.getElementById('settingClinicLocation').value;
+            clinicConfig.phone = document.getElementById('settingPhone').value;
+            clinicConfig.whatsapp = document.getElementById('settingWhatsapp').value;
+            clinicConfig.instagram = document.getElementById('settingInstagram').value;
+            clinicConfig.telegram = document.getElementById('settingTelegram').value;
+
+            localStorage.setItem('clinicConfig', JSON.stringify(clinicConfig));
+            applyConfig();
+            alert("تم تحديث إعدادات العيادة ومعلومات التواصل بنجاح");
+        }
+    </script>
+</body>
+</html>
